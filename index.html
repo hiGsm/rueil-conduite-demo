@@ -1,0 +1,1101 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#0f1d2e" />
+<title>Rueil Conduite — Auto-école à Rueil-Malmaison</title>
+<meta name="description" content="Auto-école de quartier à Rueil-Malmaison. Permis B, conduite accompagnée, supervisée, moto, 125, scooter AM, code en salle. 18 boulevard Solférino." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ---------- Tokens ---------- */
+:root{
+  --ink:        #0f1d2e;     /* bleu nuit */
+  --ink-2:      #1a2c43;
+  --paper:      #f4ede1;     /* crème chaude */
+  --paper-2:    #ece2d0;
+  --line:       #d8cdb8;
+  --muted:      #6a7280;
+  --accent:     #b8894a;     /* laiton */
+  --accent-d:   #946a35;
+  --ok:         #2f6b3f;
+  --shadow:     0 1px 0 rgba(15,29,46,.04), 0 12px 30px -18px rgba(15,29,46,.25);
+  --radius:     14px;
+  --maxw:       1180px;
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:'Manrope', system-ui, sans-serif;
+  background:var(--paper);
+  color:var(--ink);
+  line-height:1.6;
+  font-size:16px;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:0;background:none}
+
+h1,h2,h3,h4{
+  font-family:'Fraunces', Georgia, serif;
+  font-weight:400;
+  letter-spacing:-0.01em;
+  line-height:1.15;
+  margin:0;
+}
+h1{font-size:clamp(2.3rem, 6vw, 4rem); font-weight:300}
+h2{font-size:clamp(1.7rem, 3.6vw, 2.4rem)}
+h3{font-size:1.15rem; font-weight:500}
+p{margin:0}
+
+.container{max-width:var(--maxw); margin:0 auto; padding:0 22px}
+
+/* ---------- Disclaimer banner ---------- */
+.banner{
+  background:var(--ink);
+  color:var(--paper);
+  font-size:.82rem;
+  text-align:center;
+  padding:9px 18px;
+  letter-spacing:.01em;
+}
+.banner b{color:#e6c894;font-weight:600}
+
+/* ---------- Header ---------- */
+.header{
+  position:sticky; top:0; z-index:50;
+  background:rgba(244,237,225,.92);
+  backdrop-filter:saturate(140%) blur(10px);
+  -webkit-backdrop-filter:saturate(140%) blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav{
+  display:flex; align-items:center; justify-content:space-between;
+  height:68px;
+}
+.brand{
+  display:flex; align-items:center; gap:11px;
+  font-family:'Fraunces', serif; font-size:1.18rem; font-weight:500;
+  letter-spacing:-.01em;
+}
+.brand .mark{
+  width:34px;height:34px;border-radius:50%;
+  background:var(--ink); color:var(--paper);
+  display:grid;place-items:center;
+  font-family:'Fraunces',serif; font-size:.98rem; font-weight:500;
+  border:1px solid var(--ink);
+}
+.brand small{
+  display:block; font-family:'Manrope',sans-serif;
+  font-size:.66rem; letter-spacing:.18em; text-transform:uppercase;
+  color:var(--muted); font-weight:500; margin-top:1px;
+}
+.nav-links{display:none; gap:30px; font-size:.92rem; color:var(--ink-2)}
+.nav-links a{position:relative; padding:4px 0; transition:color .2s}
+.nav-links a:hover{color:var(--accent-d)}
+.nav-links a::after{
+  content:""; position:absolute; left:0; right:100%; bottom:-2px; height:1px;
+  background:var(--accent); transition:right .25s ease;
+}
+.nav-links a:hover::after{right:0}
+
+.btn{
+  display:inline-flex; align-items:center; gap:8px;
+  padding:11px 18px; border-radius:999px;
+  font-weight:500; font-size:.92rem; letter-spacing:.005em;
+  transition:transform .18s ease, background .2s ease, color .2s ease, box-shadow .2s ease;
+  white-space:nowrap;
+}
+.btn svg{width:15px;height:15px}
+.btn-primary{background:var(--ink); color:var(--paper)}
+.btn-primary:hover{background:var(--ink-2); transform:translateY(-1px); box-shadow:var(--shadow)}
+.btn-ghost{background:transparent; color:var(--ink); border:1px solid var(--ink)}
+.btn-ghost:hover{background:var(--ink); color:var(--paper)}
+.btn-accent{background:var(--accent); color:#fff}
+.btn-accent:hover{background:var(--accent-d); transform:translateY(-1px)}
+.btn-soft{background:#fff; color:var(--ink); border:1px solid var(--line)}
+.btn-soft:hover{border-color:var(--ink)}
+
+.menu-toggle{
+  display:flex; flex-direction:column; gap:5px; padding:10px;
+  background:transparent;
+}
+.menu-toggle span{width:22px;height:1.5px;background:var(--ink);transition:transform .25s, opacity .2s}
+.menu-toggle.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+.menu-toggle.open span:nth-child(2){opacity:0}
+.menu-toggle.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+
+.mobile-menu{
+  display:none; flex-direction:column; gap:0; padding:8px 0 18px;
+  border-top:1px solid var(--line);
+}
+.mobile-menu.open{display:flex}
+.mobile-menu a{padding:14px 22px; border-bottom:1px solid var(--line); font-size:1rem}
+.mobile-menu a:last-of-type{border-bottom:0}
+.mobile-menu .btn{margin:14px 22px 0; justify-content:center}
+
+@media(min-width:900px){
+  .nav-links{display:flex}
+  .menu-toggle{display:none}
+  .mobile-menu{display:none !important}
+}
+
+/* ---------- Hero ---------- */
+.hero{
+  position:relative;
+  padding:70px 0 90px;
+  overflow:hidden;
+}
+.hero::before{
+  content:""; position:absolute; inset:0;
+  background:
+    radial-gradient(ellipse 80% 50% at 80% 0%, rgba(184,137,74,.10), transparent 60%),
+    radial-gradient(ellipse 60% 60% at 0% 100%, rgba(15,29,46,.05), transparent 60%);
+  pointer-events:none;
+}
+.hero-grid{
+  position:relative;
+  display:grid; gap:40px;
+  grid-template-columns:1fr;
+  align-items:center;
+}
+.eyebrow{
+  display:inline-flex; align-items:center; gap:9px;
+  font-size:.72rem; letter-spacing:.22em; text-transform:uppercase;
+  color:var(--ink-2); font-weight:500;
+  padding:7px 14px; border-radius:999px;
+  background:rgba(255,255,255,.6); border:1px solid var(--line);
+}
+.eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.hero h1{margin:22px 0 18px}
+.hero h1 em{font-style:italic; color:var(--accent-d); font-weight:400}
+.hero-lead{font-size:1.08rem; color:var(--ink-2); max-width:540px; margin-bottom:30px}
+.hero-cta{display:flex; flex-wrap:wrap; gap:11px; margin-bottom:36px}
+
+.hero-card{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:22px;
+  box-shadow:var(--shadow);
+}
+.hero-card h4{
+  font-family:'Manrope',sans-serif; font-size:.7rem;
+  letter-spacing:.18em; text-transform:uppercase; color:var(--muted);
+  font-weight:600; margin:0 0 14px;
+}
+.hero-card .row{
+  display:flex; align-items:center; gap:13px;
+  padding:11px 0; border-bottom:1px dashed var(--line);
+  font-size:.95rem;
+}
+.hero-card .row:last-child{border-bottom:0; padding-bottom:0}
+.hero-card .row:first-of-type{padding-top:0}
+.hero-card .ico{
+  width:34px;height:34px;flex-shrink:0;
+  border-radius:50%; background:var(--paper);
+  display:grid;place-items:center; color:var(--ink);
+  border:1px solid var(--line);
+}
+.hero-card .ico svg{width:15px;height:15px}
+.hero-card a{font-weight:500}
+.hero-card a:hover{color:var(--accent-d)}
+
+@media(min-width:900px){
+  .hero{padding:90px 0 110px}
+  .hero-grid{grid-template-columns:1.15fr .85fr; gap:64px}
+}
+
+/* ---------- Section base ---------- */
+section{padding:72px 0; position:relative}
+.section-head{margin-bottom:42px; max-width:680px}
+.section-head .eyebrow{margin-bottom:18px}
+.section-head p{color:var(--ink-2); margin-top:14px; font-size:1.02rem}
+
+/* ---------- Formations ---------- */
+.formations{background:linear-gradient(180deg, var(--paper) 0%, #efe6d4 100%)}
+.cards{
+  display:grid; gap:16px;
+  grid-template-columns:1fr;
+}
+@media(min-width:640px){ .cards{grid-template-columns:repeat(2,1fr)} }
+@media(min-width:980px){ .cards{grid-template-columns:repeat(4,1fr)} }
+
+.card{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:24px 22px;
+  transition:transform .25s ease, border-color .2s ease, box-shadow .25s ease;
+  position:relative; overflow:hidden;
+}
+.card:hover{transform:translateY(-3px); border-color:var(--ink); box-shadow:var(--shadow)}
+.card::after{
+  content:""; position:absolute; left:0; top:0; bottom:0; width:3px;
+  background:var(--accent); transform:scaleY(0); transform-origin:top;
+  transition:transform .3s ease;
+}
+.card:hover::after{transform:scaleY(1)}
+.card .glyph{
+  width:42px;height:42px; border-radius:10px;
+  background:var(--paper); border:1px solid var(--line);
+  display:grid; place-items:center;
+  margin-bottom:18px; color:var(--ink);
+}
+.card .glyph svg{width:20px;height:20px}
+.card h3{margin-bottom:6px}
+.card p{font-size:.9rem; color:var(--muted)}
+
+/* ---------- Pourquoi ---------- */
+.pourquoi{background:var(--ink); color:var(--paper)}
+.pourquoi h2{color:var(--paper)}
+.pourquoi .eyebrow{background:rgba(244,237,225,.08); border-color:rgba(244,237,225,.18); color:var(--paper)}
+.pourquoi .section-head p{color:rgba(244,237,225,.75)}
+.values{
+  display:grid; gap:0;
+  grid-template-columns:1fr;
+  border-top:1px solid rgba(244,237,225,.15);
+}
+@media(min-width:760px){ .values{grid-template-columns:repeat(2,1fr)} }
+@media(min-width:1024px){ .values{grid-template-columns:repeat(3,1fr)} }
+
+.value{
+  padding:36px 30px;
+  border-bottom:1px solid rgba(244,237,225,.15);
+  border-right:1px solid rgba(244,237,225,.15);
+}
+.value:last-child{border-bottom:1px solid rgba(244,237,225,.15)}
+.value .num{
+  font-family:'Fraunces',serif; font-size:.95rem;
+  color:var(--accent); margin-bottom:14px; letter-spacing:.05em;
+}
+.value h3{font-family:'Fraunces',serif; font-size:1.4rem; font-weight:400; margin-bottom:10px; color:var(--paper)}
+.value p{color:rgba(244,237,225,.75); font-size:.95rem}
+
+/* ---------- Tarifs ---------- */
+.tarifs-note{
+  display:flex; gap:14px; align-items:flex-start;
+  background:#fff; border:1px solid var(--line); border-left:3px solid var(--accent);
+  border-radius:10px; padding:16px 18px; margin-bottom:28px;
+  font-size:.9rem; color:var(--ink-2);
+}
+.tarifs-note svg{flex-shrink:0; width:20px;height:20px; color:var(--accent-d); margin-top:1px}
+.tarifs-note b{color:var(--ink)}
+
+.tarif-groups{display:grid; gap:20px; grid-template-columns:1fr}
+@media(min-width:780px){ .tarif-groups{grid-template-columns:repeat(2,1fr)} }
+@media(min-width:1100px){ .tarif-groups{grid-template-columns:repeat(3,1fr)} }
+
+.tarif-group{
+  background:#fff; border:1px solid var(--line);
+  border-radius:var(--radius); padding:22px 22px 8px;
+}
+.tarif-group h3{
+  font-family:'Manrope',sans-serif; font-size:.72rem;
+  letter-spacing:.2em; text-transform:uppercase;
+  color:var(--accent-d); font-weight:600; margin-bottom:6px;
+}
+.tarif-group .group-title{
+  font-family:'Fraunces',serif; font-size:1.25rem;
+  margin:0 0 16px; padding-bottom:14px;
+  border-bottom:1px solid var(--line);
+}
+.tarif-line{
+  display:flex; justify-content:space-between; align-items:baseline; gap:18px;
+  padding:11px 0; border-bottom:1px dashed var(--line);
+  font-size:.93rem;
+}
+.tarif-line:last-child{border-bottom:0}
+.tarif-label{color:var(--ink-2)}
+.tarif-price{
+  font-family:'Fraunces',serif; font-size:1.05rem;
+  color:var(--ink); font-weight:500; white-space:nowrap;
+}
+
+/* ---------- Horaires ---------- */
+.horaires{background:var(--paper-2)}
+.horaires-grid{display:grid; gap:18px; grid-template-columns:1fr}
+@media(min-width:760px){ .horaires-grid{grid-template-columns:1fr 1fr} }
+
+.schedule{
+  background:#fff; border:1px solid var(--line);
+  border-radius:var(--radius); padding:26px;
+}
+.schedule .head{
+  display:flex; align-items:center; gap:12px; margin-bottom:20px;
+  padding-bottom:18px; border-bottom:1px solid var(--line);
+}
+.schedule .head .ico{
+  width:40px;height:40px; border-radius:50%;
+  background:var(--ink); color:var(--paper);
+  display:grid; place-items:center;
+}
+.schedule .head .ico svg{width:18px;height:18px}
+.schedule .head h3{font-family:'Fraunces',serif; font-size:1.25rem; font-weight:400}
+.schedule .head small{display:block; font-size:.72rem; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); font-weight:500}
+.schedule .day{
+  display:flex; justify-content:space-between; align-items:center;
+  padding:10px 0; font-size:.93rem;
+  border-bottom:1px dashed var(--line);
+}
+.schedule .day:last-child{border-bottom:0}
+.schedule .day .name{color:var(--ink-2); font-weight:500}
+.schedule .day .hours{color:var(--ink); font-variant-numeric:tabular-nums; font-size:.88rem}
+.schedule .day.closed .hours{color:var(--muted); font-style:italic}
+
+/* ---------- Acces ---------- */
+.acces-grid{display:grid; gap:24px; grid-template-columns:1fr}
+@media(min-width:880px){ .acces-grid{grid-template-columns:1.1fr .9fr} }
+
+.map-block{
+  position:relative; aspect-ratio:4/3;
+  background:
+    linear-gradient(180deg, #e8dec9, #dccfb6);
+  border-radius:var(--radius); border:1px solid var(--line);
+  overflow:hidden;
+}
+.map-block svg.map-illu{
+  position:absolute; inset:0; width:100%; height:100%;
+}
+.map-pin{
+  position:absolute; left:50%; top:48%;
+  transform:translate(-50%,-100%);
+  display:flex; flex-direction:column; align-items:center; gap:6px;
+}
+.map-pin .dot{
+  width:18px;height:18px; border-radius:50%;
+  background:var(--accent); border:3px solid #fff;
+  box-shadow:0 4px 12px rgba(15,29,46,.3);
+  animation:pulse 2.4s ease-out infinite;
+}
+.map-pin .label{
+  background:var(--ink); color:var(--paper);
+  padding:5px 12px; border-radius:6px;
+  font-size:.78rem; font-weight:500; white-space:nowrap;
+}
+@keyframes pulse{
+  0%{box-shadow:0 0 0 0 rgba(184,137,74,.5), 0 4px 12px rgba(15,29,46,.3)}
+  70%{box-shadow:0 0 0 18px rgba(184,137,74,0), 0 4px 12px rgba(15,29,46,.3)}
+  100%{box-shadow:0 0 0 0 rgba(184,137,74,0), 0 4px 12px rgba(15,29,46,.3)}
+}
+
+.transport-list{
+  display:flex; flex-direction:column; gap:14px;
+}
+.transport{
+  display:flex; gap:14px; align-items:flex-start;
+  background:#fff; padding:16px 18px;
+  border:1px solid var(--line); border-radius:10px;
+}
+.transport .ico{
+  flex-shrink:0; width:36px; height:36px; border-radius:8px;
+  background:var(--paper); border:1px solid var(--line);
+  display:grid; place-items:center; color:var(--ink);
+}
+.transport .ico svg{width:17px;height:17px}
+.transport h4{font-family:'Manrope',sans-serif; font-size:.95rem; font-weight:600; margin-bottom:3px}
+.transport p{font-size:.86rem; color:var(--muted)}
+
+/* ---------- Contact ---------- */
+.contact{background:linear-gradient(180deg, var(--paper-2) 0%, var(--paper) 100%)}
+.contact-grid{display:grid; gap:32px; grid-template-columns:1fr}
+@media(min-width:880px){ .contact-grid{grid-template-columns:.9fr 1.1fr} }
+
+.contact-info{display:flex; flex-direction:column; gap:14px}
+.contact-item{
+  display:flex; gap:14px; align-items:flex-start;
+  padding:16px; background:#fff;
+  border:1px solid var(--line); border-radius:10px;
+}
+.contact-item .ico{
+  width:38px;height:38px; flex-shrink:0; border-radius:50%;
+  background:var(--ink); color:var(--paper);
+  display:grid; place-items:center;
+}
+.contact-item .ico svg{width:16px;height:16px}
+.contact-item small{
+  display:block; font-size:.7rem; letter-spacing:.16em;
+  text-transform:uppercase; color:var(--muted); font-weight:600; margin-bottom:2px;
+}
+.contact-item a, .contact-item span{font-size:.95rem; font-weight:500; color:var(--ink)}
+.contact-item a:hover{color:var(--accent-d)}
+
+form.form{
+  background:#fff; border:1px solid var(--line);
+  border-radius:var(--radius); padding:26px;
+  display:flex; flex-direction:column; gap:14px;
+}
+form.form h3{font-family:'Fraunces',serif; font-size:1.4rem; font-weight:400; margin-bottom:4px}
+form.form > p{font-size:.9rem; color:var(--muted); margin-bottom:6px}
+.field{display:flex; flex-direction:column; gap:6px}
+.field label{
+  font-size:.78rem; letter-spacing:.05em;
+  color:var(--ink-2); font-weight:600;
+}
+.field input, .field select, .field textarea{
+  font-family:inherit; font-size:.95rem;
+  padding:11px 13px; border:1px solid var(--line);
+  border-radius:8px; background:var(--paper);
+  color:var(--ink); transition:border-color .15s, background .15s;
+  width:100%;
+}
+.field input:focus, .field select:focus, .field textarea:focus{
+  outline:none; border-color:var(--ink); background:#fff;
+}
+.field textarea{resize:vertical; min-height:100px; font-family:inherit}
+.field-row{display:grid; gap:14px; grid-template-columns:1fr}
+@media(min-width:540px){.field-row{grid-template-columns:1fr 1fr}}
+.form .btn{align-self:flex-start; margin-top:6px}
+.form-note{font-size:.78rem; color:var(--muted); line-height:1.5}
+.form-success{
+  display:none; padding:14px 16px;
+  background:#eaf5ed; color:var(--ok); border:1px solid #c4e0cc;
+  border-radius:8px; font-size:.92rem;
+}
+.form-success.show{display:block}
+
+/* ---------- Footer ---------- */
+.footer{
+  background:var(--ink); color:rgba(244,237,225,.75);
+  padding:54px 0 22px; font-size:.9rem;
+}
+.footer-grid{
+  display:grid; gap:34px; grid-template-columns:1fr;
+  margin-bottom:34px;
+}
+@media(min-width:760px){ .footer-grid{grid-template-columns:1.4fr 1fr 1fr} }
+.footer h4{
+  font-family:'Manrope',sans-serif; font-size:.72rem;
+  letter-spacing:.2em; text-transform:uppercase;
+  color:var(--paper); font-weight:600; margin-bottom:14px;
+}
+.footer .brand{color:var(--paper); margin-bottom:14px}
+.footer .brand .mark{background:var(--paper); color:var(--ink); border-color:var(--paper)}
+.footer .brand small{color:rgba(244,237,225,.6)}
+.footer p{margin-bottom:8px; font-size:.88rem; color:rgba(244,237,225,.65)}
+.footer ul{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px}
+.footer ul a{color:rgba(244,237,225,.75); transition:color .2s}
+.footer ul a:hover{color:var(--accent)}
+.footer-bottom{
+  border-top:1px solid rgba(244,237,225,.15);
+  padding-top:22px; display:flex; flex-wrap:wrap; gap:12px;
+  justify-content:space-between; font-size:.78rem;
+  color:rgba(244,237,225,.5);
+}
+
+/* ---------- Floating call (mobile) ---------- */
+.floating-call{
+  display:none;
+  position:fixed; right:16px; bottom:16px; z-index:40;
+  background:var(--accent); color:#fff;
+  width:56px; height:56px; border-radius:50%;
+  align-items:center; justify-content:center;
+  box-shadow:0 8px 22px rgba(15,29,46,.3);
+  transition:transform .2s, background .2s;
+}
+.floating-call:hover{background:var(--accent-d); transform:scale(1.05)}
+.floating-call svg{width:22px; height:22px}
+@media(max-width:899px){ .floating-call{display:flex} }
+
+/* ---------- Animations on scroll ---------- */
+.reveal{opacity:0; transform:translateY(18px); transition:opacity .7s ease, transform .7s ease}
+.reveal.visible{opacity:1; transform:none}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce){
+  *{animation:none !important; transition:none !important}
+}
+</style>
+</head>
+<body>
+
+<!-- Banner -->
+<div class="banner">
+  Démo de site — Les tarifs affichés sont des <b>tarifs publics relevés</b> et sont à confirmer auprès de l’établissement.
+</div>
+
+<!-- Header -->
+<header class="header">
+  <div class="container nav">
+    <a href="#top" class="brand" aria-label="Rueil Conduite, accueil">
+      <span class="mark">RC</span>
+      <span>
+        Rueil Conduite
+        <small>Auto-école · Rueil-Malmaison</small>
+      </span>
+    </a>
+    <nav class="nav-links" aria-label="Navigation principale">
+      <a href="#formations">Formations</a>
+      <a href="#pourquoi">Pourquoi nous</a>
+      <a href="#tarifs">Tarifs</a>
+      <a href="#horaires">Horaires</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a href="tel:+33147149112" class="btn btn-primary" aria-label="Appeler le 01 47 14 91 12" style="display:none">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.37 1.9.72 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.35 1.85.59 2.81.72A2 2 0 0 1 22 16.92z"/></svg>
+      Appeler
+    </a>
+    <button class="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false" id="menuToggle">
+      <span></span><span></span><span></span>
+    </button>
+    <style>@media(min-width:900px){.header .btn-primary{display:inline-flex !important}}</style>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#formations">Formations</a>
+    <a href="#pourquoi">Pourquoi nous</a>
+    <a href="#tarifs">Tarifs</a>
+    <a href="#horaires">Horaires</a>
+    <a href="#contact">Contact</a>
+    <a href="tel:+33147149112" class="btn btn-primary">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.37 1.9.72 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.35 1.85.59 2.81.72A2 2 0 0 1 22 16.92z"/></svg>
+      01 47 14 91 12
+    </a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- Hero -->
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="eyebrow"><span class="dot"></span>Auto-école à Rueil-Malmaison</span>
+      <h1>Apprendre à conduire,<br/><em>en confiance</em>, près de chez vous.</h1>
+      <p class="hero-lead">
+        Permis B, conduite accompagnée, supervisée, deux-roues et code en salle. Une auto-école de quartier, à taille humaine, située boulevard Solférino. Un accompagnement clair, étape par étape, jusqu’à votre examen.
+      </p>
+      <div class="hero-cta">
+        <a href="tel:+33147149112" class="btn btn-primary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.37 1.9.72 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.35 1.85.59 2.81.72A2 2 0 0 1 22 16.92z"/></svg>
+          Appeler
+        </a>
+        <a href="#contact" class="btn btn-accent">Demander des informations</a>
+        <a href="#tarifs" class="btn btn-soft">Voir les tarifs</a>
+      </div>
+    </div>
+
+    <aside class="hero-card" aria-label="Coordonnées et agrément">
+      <h4>L’essentiel</h4>
+      <div class="row">
+        <div class="ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div>18 boulevard Solférino<br/><span style="color:var(--muted);font-size:.88rem">92500 Rueil-Malmaison</span></div>
+      </div>
+      <div class="row">
+        <div class="ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.37 1.9.72 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.35 1.85.59 2.81.72A2 2 0 0 1 22 16.92z"/></svg>
+        </div>
+        <a href="tel:+33147149112">01 47 14 91 12</a>
+      </div>
+      <div class="row">
+        <div class="ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </div>
+        <a href="mailto:rueilconduite@free.fr">rueilconduite@free.fr</a>
+      </div>
+      <div class="row">
+        <div class="ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        </div>
+        <div>Agrément <strong>E1309200270</strong></div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- Formations -->
+<section class="formations" id="formations">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span class="dot"></span>Nos formations</span>
+      <h2>Une formation adaptée à chaque parcours.</h2>
+      <p>Nous accompagnons les jeunes conducteurs comme les adultes en reprise d’apprentissage, dans le cadre du permis voiture, deux-roues ou de la préparation au code.</p>
+    </div>
+
+    <div class="cards">
+      <article class="card reveal">
+        <div class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14l-1.5-6.5a2 2 0 0 0-2-1.5h-7a2 2 0 0 0-2 1.5L5 17z"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg></div>
+        <h3>Permis auto (B)</h3>
+        <p>Formation classique en boîte manuelle ou automatique, à votre rythme.</p>
+      </article>
+      <article class="card reveal">
+        <div class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="3"/><circle cx="17" cy="7" r="3"/><path d="M3 21v-1a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v1"/><path d="M14 21v-1a4 4 0 0 1 4-4h2"/></svg></div>
+        <h3>Conduite accompagnée</h3>
+        <p>Dès 15 ans, pour acquérir de l’expérience aux côtés d’un proche.</p>
+      </article>
+      <article class="card reveal">
+        <div class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4"/><path d="M12 18v4"/><circle cx="12" cy="12" r="6"/><path d="M6 12H2"/><path d="M22 12h-4"/></svg></div>
+        <h3>Conduite supervisée</h3>
+        <p>Pour les majeurs souhaitant consolider leurs acquis avant l’examen.</p>
+      </article>
+      <article class="card reveal">
+        <div class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M6 17l4-7h4l3 7"/><path d="M14 10V7h3"/></svg></div>
+        <h3>Permis moto</h3>
+        <p>Formations A1 et A2, plateau et circulation, encadrées par nos moniteurs.</p>
+      </article>
+      <article class="card reveal">
+        <div class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg></div>
+        <h3>125 cm³</h3>
+        <p>Formation 7 heures pour conduire un deux-roues 125 cm³ avec le permis B.</p>
+      </article>
+      <article class="card reveal">
+        <div class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17h6l3-6 3 6h6"/><circle cx="6" cy="17" r="2"/><circle cx="18" cy="17" r="2"/></svg></div>
+        <h3>Scooter AM</h3>
+        <p>Permis AM dès 14 ans, pour rouler en scooter ou cyclomoteur en toute sécurité.</p>
+      </article>
+      <article class="card reveal">
+        <div class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M7 20h10"/><path d="M9 8h6"/><path d="M9 12h4"/></svg></div>
+        <h3>Code en salle</h3>
+        <p>Sessions encadrées dans nos locaux, avec le soutien de nos formateurs.</p>
+      </article>
+      <article class="card reveal">
+        <div class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18"/><path d="M12 3a14 14 0 0 0 0 18"/></svg></div>
+        <h3>Pack web code</h3>
+        <p>Révisez le code à distance, à votre rythme, depuis chez vous.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Pourquoi -->
+<section class="pourquoi" id="pourquoi">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span class="dot"></span>Notre approche</span>
+      <h2>Une auto-école de quartier, sérieuse et à votre écoute.</h2>
+      <p>Apprendre à conduire est une étape importante. Nous prenons le temps qu’il faut, dans un cadre clair et bienveillant.</p>
+    </div>
+
+    <div class="values">
+      <div class="value reveal">
+        <div class="num">01</div>
+        <h3>Local et accessible</h3>
+        <p>Idéalement situés boulevard Solférino, à deux pas des transports et du parking du Prieuré, en plein cœur de Rueil-Malmaison.</p>
+      </div>
+      <div class="value reveal">
+        <div class="num">02</div>
+        <h3>Établissement agréé</h3>
+        <p>Auto-école déclarée auprès des services compétents — agrément n° E1309200270, conforme à la réglementation en vigueur.</p>
+      </div>
+      <div class="value reveal">
+        <div class="num">03</div>
+        <h3>Plusieurs permis sous un même toit</h3>
+        <p>Voiture, deux-roues, conduite accompagnée ou supervisée : un seul interlocuteur pour vos différentes formations.</p>
+      </div>
+      <div class="value reveal">
+        <div class="num">04</div>
+        <h3>Code en salle ou à distance</h3>
+        <p>Choisissez la formule qui vous convient : sessions encadrées dans nos locaux ou pack web pour réviser chez vous.</p>
+      </div>
+      <div class="value reveal">
+        <div class="num">05</div>
+        <h3>Boîte manuelle ou automatique</h3>
+        <p>La leçon de conduite est proposée au même tarif, en boîte manuelle comme en boîte automatique.</p>
+      </div>
+      <div class="value reveal">
+        <div class="num">06</div>
+        <h3>Horaires étendus</h3>
+        <p>Conduite du lundi au samedi, avec des créneaux le matin, l’après-midi et en début de soirée selon les jours.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Tarifs -->
+<section id="tarifs">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span class="dot"></span>Nos tarifs</span>
+      <h2>Des tarifs clairs, sans surprise.</h2>
+      <p>Vous trouverez ci-dessous les principaux tarifs publics relevés. Pour un devis personnalisé selon votre formule, contactez-nous directement.</p>
+    </div>
+
+    <div class="tarifs-note reveal">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+      <div>
+        <b>Information importante.</b> Les tarifs ci-dessous correspondent à des tarifs publics affichés et indiquaient une validité jusqu’au 31/08/2025. Ils peuvent avoir évolué : merci de les <b>confirmer auprès de l’établissement</b> avant tout engagement.
+      </div>
+    </div>
+
+    <div class="tarif-groups">
+      <div class="tarif-group reveal">
+        <h3>Frais & administratif</h3>
+        <p class="group-title">Dossier & code</p>
+        <div class="tarif-line"><span class="tarif-label">Frais administratifs</span><span class="tarif-price">100 €</span></div>
+        <div class="tarif-line"><span class="tarif-label">Gestion de dossier après obtention</span><span class="tarif-price">50 €</span></div>
+        <div class="tarif-line"><span class="tarif-label">Livre de code</span><span class="tarif-price">20 €</span></div>
+        <div class="tarif-line"><span class="tarif-label">Livret d’apprentissage</span><span class="tarif-price">10 €</span></div>
+        <div class="tarif-line"><span class="tarif-label">Redevance code</span><span class="tarif-price">30 €</span></div>
+        <div class="tarif-line"><span class="tarif-label">Pack web code (3 mois)</span><span class="tarif-price">30 €</span></div>
+        <div class="tarif-line"><span class="tarif-label">Accès salle de code (1 mois)</span><span class="tarif-price">30 €</span></div>
+      </div>
+
+      <div class="tarif-group reveal">
+        <h3>Permis B</h3>
+        <p class="group-title">Voiture</p>
+        <div class="tarif-line"><span class="tarif-label">Évaluation de départ</span><span class="tarif-price">50 €</span></div>
+        <div class="tarif-line"><span class="tarif-label">Leçon de conduite (manuelle ou automatique)</span><span class="tarif-price">70 €</span></div>
+        <div class="tarif-line"><span class="tarif-label">RDV pédagogique AAC</span><span class="tarif-price">130 €</span></div>
+        <div class="tarif-line"><span class="tarif-label">Accompagnement examen pratique</span><span class="tarif-price">70 €</span></div>
+      </div>
+
+      <div class="tarif-group reveal">
+        <h3>Permis A1 / A2</h3>
+        <p class="group-title">Deux-roues</p>
+        <div class="tarif-line"><span class="tarif-label">Évaluation de départ</span><span class="tarif-price">60 €</span></div>
+        <div class="tarif-line"><span class="tarif-label">Leçon de conduite</span><span class="tarif-price">60 €</span></div>
+        <div class="tarif-line"><span class="tarif-label">Accompagnement examen pratique — plateau</span><span class="tarif-price">90 €</span></div>
+        <div class="tarif-line"><span class="tarif-label">Accompagnement examen pratique — circulation</span><span class="tarif-price">90 €</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Horaires -->
+<section class="horaires" id="horaires">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span class="dot"></span>Horaires</span>
+      <h2>Quand venir nous voir ?</h2>
+      <p>Le bureau et la salle de code suivent des horaires différents de ceux de la conduite. Pensez à anticiper votre venue.</p>
+    </div>
+
+    <div class="horaires-grid">
+      <div class="schedule reveal">
+        <div class="head">
+          <div class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M7 20h10"/><path d="M9 8h6"/></svg>
+          </div>
+          <div>
+            <small>Bureau</small>
+            <h3>Bureau & salle de code</h3>
+          </div>
+        </div>
+        <div class="day"><span class="name">Lundi</span><span class="hours">15:00 – 19:00</span></div>
+        <div class="day"><span class="name">Mardi</span><span class="hours">10:00 – 13:00 · 16:00 – 19:00</span></div>
+        <div class="day"><span class="name">Mercredi</span><span class="hours">10:00 – 13:00 · 16:00 – 19:00</span></div>
+        <div class="day"><span class="name">Jeudi</span><span class="hours">10:00 – 13:00 · 16:00 – 19:00</span></div>
+        <div class="day"><span class="name">Vendredi</span><span class="hours">15:00 – 19:00</span></div>
+        <div class="day"><span class="name">Samedi</span><span class="hours">10:00 – 13:00</span></div>
+        <div class="day closed"><span class="name">Dimanche</span><span class="hours">Fermé</span></div>
+      </div>
+
+      <div class="schedule reveal">
+        <div class="head">
+          <div class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M5 17h-2v-4l1-3h13l3 3v4h-2"/><path d="M9 17h6"/></svg>
+          </div>
+          <div>
+            <small>Conduite</small>
+            <h3>Leçons de conduite</h3>
+          </div>
+        </div>
+        <div class="day"><span class="name">Lundi</span><span class="hours">09:00 – 20:00</span></div>
+        <div class="day"><span class="name">Mardi</span><span class="hours">09:00 – 20:00</span></div>
+        <div class="day"><span class="name">Mercredi</span><span class="hours">09:00 – 20:00</span></div>
+        <div class="day"><span class="name">Jeudi</span><span class="hours">09:00 – 20:00</span></div>
+        <div class="day"><span class="name">Vendredi</span><span class="hours">09:00 – 20:00</span></div>
+        <div class="day"><span class="name">Samedi</span><span class="hours">08:00 – 14:00</span></div>
+        <div class="day closed"><span class="name">Dimanche</span><span class="hours">Fermé</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Acces -->
+<section id="acces">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span class="dot"></span>Accès</span>
+      <h2>Nous trouver à Rueil-Malmaison.</h2>
+      <p>L’auto-école est située boulevard Solférino, en face du parking du Prieuré, et bien desservie par plusieurs lignes de bus.</p>
+    </div>
+
+    <div class="acces-grid">
+      <div class="map-block reveal" aria-label="Illustration de la localisation">
+        <svg class="map-illu" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#c5b89a" stroke-width="0.5"/>
+            </pattern>
+          </defs>
+          <rect width="400" height="300" fill="url(#grid)"/>
+          <!-- streets -->
+          <path d="M0 160 L400 140" stroke="#fff" stroke-width="22" opacity=".75"/>
+          <path d="M0 160 L400 140" stroke="#b8a988" stroke-width="22" stroke-dasharray="0" opacity=".18"/>
+          <path d="M180 0 L210 300" stroke="#fff" stroke-width="16" opacity=".7"/>
+          <path d="M40 40 L360 270" stroke="#fff" stroke-width="10" opacity=".55"/>
+          <!-- blocks -->
+          <rect x="60" y="40" width="90" height="70" fill="#d6c7a8" opacity=".5"/>
+          <rect x="240" y="50" width="110" height="60" fill="#d6c7a8" opacity=".5"/>
+          <rect x="60" y="180" width="80" height="80" fill="#d6c7a8" opacity=".5"/>
+          <rect x="240" y="170" width="120" height="100" fill="#d6c7a8" opacity=".5"/>
+          <!-- street names -->
+          <text x="200" y="155" font-family="Manrope, sans-serif" font-size="9" fill="#6a5d44" text-anchor="middle" letter-spacing="1">BD SOLFÉRINO</text>
+        </svg>
+        <div class="map-pin">
+          <div class="label">Rueil Conduite</div>
+          <div class="dot"></div>
+        </div>
+      </div>
+
+      <div class="transport-list">
+        <div class="transport reveal">
+          <div class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="16" rx="2"/><path d="M4 11h16"/><circle cx="8" cy="16" r="1.5"/><circle cx="16" cy="16" r="1.5"/><path d="M8 19v2"/><path d="M16 19v2"/></svg>
+          </div>
+          <div>
+            <h4>Bus 144 · 467 · 565</h4>
+            <p>Arrêt <strong>Place Richelieu</strong>, à quelques pas de l’auto-école.</p>
+          </div>
+        </div>
+        <div class="transport reveal">
+          <div class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="16" rx="2"/><path d="M4 11h16"/><circle cx="8" cy="16" r="1.5"/><circle cx="16" cy="16" r="1.5"/></svg>
+          </div>
+          <div>
+            <h4>Lignes 244 · 564</h4>
+            <p>À proximité immédiate, pour rejoindre les communes voisines.</p>
+          </div>
+        </div>
+        <div class="transport reveal">
+          <div class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg>
+          </div>
+          <div>
+            <h4>Parking du Prieuré</h4>
+            <p>Situé en face de l’auto-école, pratique pour s’y rendre en voiture.</p>
+          </div>
+        </div>
+        <div class="transport reveal">
+          <div class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div>
+            <h4>18 boulevard Solférino</h4>
+            <p>92500 Rueil-Malmaison.
+              <a href="https://www.google.com/maps/search/?api=1&query=18+boulevard+Solférino+92500+Rueil-Malmaison" target="_blank" rel="noopener" style="color:var(--accent-d);text-decoration:underline;text-underline-offset:3px">Itinéraire ↗</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span class="dot"></span>Contact</span>
+      <h2>Une question ? Parlons-en.</h2>
+      <p>Appelez-nous, écrivez-nous ou laissez-nous vos coordonnées : nous reviendrons vers vous rapidement.</p>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="contact-item reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.37 1.9.72 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.35 1.85.59 2.81.72A2 2 0 0 1 22 16.92z"/></svg></div>
+          <div>
+            <small>Téléphone</small>
+            <a href="tel:+33147149112">01 47 14 91 12</a>
+          </div>
+        </div>
+        <div class="contact-item reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+          <div>
+            <small>Email</small>
+            <a href="mailto:rueilconduite@free.fr">rueilconduite@free.fr</a>
+          </div>
+        </div>
+        <div class="contact-item reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <div>
+            <small>Adresse</small>
+            <span>18 boulevard Solférino, 92500 Rueil-Malmaison</span>
+          </div>
+        </div>
+        <div class="contact-item reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
+          <div>
+            <small>Agrément</small>
+            <span>E1309200270</span>
+          </div>
+        </div>
+      </div>
+
+      <form class="form reveal" id="contactForm" novalidate>
+        <h3>Demander des informations</h3>
+        <p>Renseignez votre demande, nous vous recontactons dans les meilleurs délais.</p>
+
+        <div class="form-success" id="formSuccess">Merci, votre demande a bien été enregistrée. Nous vous recontacterons rapidement.</div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="nom">Nom *</label>
+            <input type="text" id="nom" name="nom" required autocomplete="family-name">
+          </div>
+          <div class="field">
+            <label for="prenom">Prénom *</label>
+            <input type="text" id="prenom" name="prenom" required autocomplete="given-name">
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="email">Email *</label>
+            <input type="email" id="email" name="email" required autocomplete="email">
+          </div>
+          <div class="field">
+            <label for="tel">Téléphone</label>
+            <input type="tel" id="tel" name="tel" autocomplete="tel">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="formation">Formation qui vous intéresse</label>
+          <select id="formation" name="formation">
+            <option value="">— Sélectionnez —</option>
+            <option>Permis auto (B)</option>
+            <option>Conduite accompagnée</option>
+            <option>Conduite supervisée</option>
+            <option>Permis moto (A1 / A2)</option>
+            <option>125 cm³</option>
+            <option>Scooter AM</option>
+            <option>Code en salle</option>
+            <option>Pack web code</option>
+            <option>Autre / je ne sais pas encore</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="message">Votre message</label>
+          <textarea id="message" name="message" placeholder="Précisez votre demande, vos disponibilités…"></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+          Envoyer ma demande
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12,5 19,12 12,19"/></svg>
+        </button>
+
+        <p class="form-note">
+          * Champs obligatoires. Les informations recueillies sont uniquement utilisées pour répondre à votre demande et ne sont transmises à aucun tiers.
+        </p>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a href="#top" class="brand">
+          <span class="mark">RC</span>
+          <span>
+            Rueil Conduite
+            <small>Auto-école · Rueil-Malmaison</small>
+          </span>
+        </a>
+        <p>Une auto-école de proximité au cœur de Rueil-Malmaison. Permis voiture, deux-roues, code en salle ou en ligne.</p>
+        <p>Agrément <strong style="color:var(--paper)">E1309200270</strong></p>
+      </div>
+      <div>
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="#formations">Formations</a></li>
+          <li><a href="#pourquoi">Pourquoi nous</a></li>
+          <li><a href="#tarifs">Tarifs</a></li>
+          <li><a href="#horaires">Horaires</a></li>
+          <li><a href="#acces">Accès</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Coordonnées</h4>
+        <ul>
+          <li><a href="tel:+33147149112">01 47 14 91 12</a></li>
+          <li><a href="mailto:rueilconduite@free.fr">rueilconduite@free.fr</a></li>
+          <li>18 boulevard Solférino<br/>92500 Rueil-Malmaison</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> Rueil Conduite — Tous droits réservés.</span>
+      <span>Démo de site — tarifs publics relevés à confirmer auprès de l’établissement.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Floating call (mobile) -->
+<a href="tel:+33147149112" class="floating-call" aria-label="Appeler Rueil Conduite">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.37 1.9.72 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.35 1.85.59 2.81.72A2 2 0 0 1 22 16.92z"/></svg>
+</a>
+
+<script>
+// Year
+document.getElementById('year').textContent = new Date().getFullYear();
+
+// Mobile menu
+const toggle = document.getElementById('menuToggle');
+const menu = document.getElementById('mobileMenu');
+toggle.addEventListener('click', () => {
+  const open = menu.classList.toggle('open');
+  toggle.classList.toggle('open', open);
+  toggle.setAttribute('aria-expanded', open);
+});
+menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+  menu.classList.remove('open');
+  toggle.classList.remove('open');
+  toggle.setAttribute('aria-expanded', 'false');
+}));
+
+// Reveal on scroll
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      io.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+// Form (demo)
+const form = document.getElementById('contactForm');
+const success = document.getElementById('formSuccess');
+form.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const required = ['nom','prenom','email'];
+  let valid = true;
+  required.forEach(id => {
+    const el = document.getElementById(id);
+    if (!el.value.trim()) { el.style.borderColor = '#b94a4a'; valid = false; }
+    else { el.style.borderColor = ''; }
+  });
+  const email = document.getElementById('email');
+  if (email.value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value)) {
+    email.style.borderColor = '#b94a4a'; valid = false;
+  }
+  if (!valid) return;
+  success.classList.add('show');
+  form.reset();
+  success.scrollIntoView({behavior:'smooth', block:'center'});
+  setTimeout(() => success.classList.remove('show'), 6000);
+});
+</script>
+
+</body>
+</html>
